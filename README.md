@@ -232,6 +232,16 @@ Periods without activity may also be documented when appropriate, consistent wit
 
 - UC Day 38 – 50 Days Remaining (December 01, 2026, Tuesday) 23:45 GMT+8 – Status: Documentation Update Only
 
+- UC Day 39 – 49 Days Remaining (December 02, 2026, Wednesday) – Status: Sick Leave
+
+- UC Day 40 – 48 Days Remaining (December 03, 2026, Thursday) – Status: Sick Leave
+
+- UC Day 41 – 47 Days Remaining (December 04, 2026, Friday) – Status: Sick Leave
+
+- UC Day 42 – 46 Days Remaining (December 05, 2026, Saturday) – Status: No Activities
+
+- UC Day 43 – 45 Days Remaining (December 06, 2026, Sunday) – Status: No Activities
+
 ---
 
 
