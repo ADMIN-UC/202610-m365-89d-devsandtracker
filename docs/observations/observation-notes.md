@@ -164,3 +164,92 @@ Current observations indicate that the renewal cycle remains stable and capable 
 The focus moving forward should remain on realistic activity execution, continuous learning, and accurate documentation of actual outcomes.
 
 ---
+
+
+## December 09, 2026 – Microsoft Graph Explorer API Response Observations (Phase 3)
+
+### Overview
+
+An observation session was conducted using Microsoft Graph Explorer to examine the behavior and structure of API responses retrieved from the Microsoft 365 Developer Sandbox environment.
+
+The session focused on read-only API interactions, response interpretation, and identifying differences between basic user information and extended profile data.
+
+### Observations
+
+#### Observation 1 – Successful API Response
+
+Microsoft Graph Explorer successfully returned user information from the authenticated Developer Sandbox account.
+
+The results confirmed that Microsoft Graph user-profile endpoints were accessible during the session.
+
+#### Observation 2 – API Version Differences
+
+Two Microsoft Graph API versions were explored:
+
+- Microsoft Graph v1.0
+- Microsoft Graph beta
+
+The v1.0 endpoint returned basic user properties, while the beta profile endpoint provided additional profile-related information.
+
+These observations demonstrate that different API endpoints and versions may expose different resource structures and properties.
+
+#### Observation 3 – JSON Response Structure
+
+The returned JSON responses contained:
+
+- Resource properties
+- Nested objects
+- Arrays
+- Null values
+- Metadata annotations
+- Profile-related collections
+
+Understanding these structures provides a foundation for interpreting Microsoft Graph API responses.
+
+#### Observation 4 – Optional Profile Properties
+
+Several profile collections returned empty arrays, while other properties contained null values.
+
+These results indicated that certain profile information was not populated or was not returned by the requested endpoint.
+
+Empty collections and null values should not automatically be interpreted as API failures.
+
+#### Observation 5 – Data Source Metadata
+
+The extended profile response contained metadata referencing identity and Microsoft Graph-related data sources.
+
+These properties provided additional context regarding how profile information was represented within the API response.
+
+#### Observation 6 – Developer Sandbox Compatibility
+
+The session demonstrated that Microsoft Graph Explorer could retrieve supported user-profile information from the current Developer Sandbox environment.
+
+The successful requests did not require SharePoint or OneDrive functionality.
+
+### Privacy and Documentation Considerations
+
+Microsoft Graph responses may contain:
+
+- User identifiers
+- Email addresses
+- Tenant-specific information
+- Organizational relationships
+- Internal metadata
+
+For public repository documentation, technical observations should be summarized without publishing complete API responses or identifiable tenant information.
+
+### Key Findings
+
+- Microsoft Graph Explorer successfully retrieved user-profile information.
+- Read-only API requests provided useful technical learning opportunities.
+- JSON responses contained both populated and optional properties.
+- Microsoft Graph beta endpoints exposed additional profile structures.
+- Current Sandbox capabilities support further Microsoft Graph exploration.
+
+### Conclusion
+
+The observation session confirmed that Microsoft Graph Explorer provides a practical environment for studying API behavior, response structures, and supported Microsoft 365 resources.
+
+Future observations should focus on query parameters, permissions, resource collections, and response interpretation as practical learning activities continue.
+
+---
