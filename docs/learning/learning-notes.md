@@ -238,3 +238,81 @@ Microsoft Graph Explorer can be used to:
 Microsoft Graph Explorer serves as a learning and testing platform that helps users understand Microsoft Graph capabilities before progressing to automation, PowerShell, application development, and advanced Graph activities.
 
 ---
+
+
+## December 09, 2026 – Microsoft Graph Explorer Practical Exploration (Phase 3)
+
+### Overview
+
+A practical Microsoft Graph Explorer learning session was conducted to explore Microsoft Graph API functionality within the current Microsoft 365 Developer Sandbox environment.
+
+The session focused on executing read-only API requests, examining JSON responses, and understanding how Microsoft Graph retrieves user information and extended profile data.
+
+### Activities Completed
+
+- Accessed Microsoft Graph Explorer
+- Authenticated using the Developer Sandbox account
+- Retrieved basic user information through Microsoft Graph
+- Explored extended user profile information using the Microsoft Graph Beta API
+- Reviewed JSON response structures
+- Identified available profile properties and collections
+- Observed how Microsoft Graph represents account and organizational information
+- Reviewed differences between populated, empty, and null response properties
+
+### Microsoft Graph Requests Explored
+
+#### Basic User Information
+
+GET https://graph.microsoft.com/v1.0/me
+
+The request returned basic information associated with the authenticated user account.
+
+#### Extended User Profile
+
+GET https://graph.microsoft.com/beta/me/profile
+
+The request returned additional profile information, including account metadata, email properties, organizational information, language preferences, and optional profile collections.
+
+### Key Learning Observations
+
+#### Observation 1 – Microsoft Graph API Accessibility
+
+Microsoft Graph Explorer successfully retrieved user information from the Developer Sandbox environment.
+
+This demonstrated that basic Microsoft Graph learning and testing activities remain possible using currently available Sandbox capabilities.
+
+#### Observation 2 – JSON Response Structure
+
+Microsoft Graph responses use JSON to represent resources and their properties.
+
+The responses contained:
+
+- String values
+- Arrays
+- Nested objects
+- Null properties
+- Metadata annotations
+
+#### Observation 3 – Microsoft Graph API Versions
+
+The session explored two Microsoft Graph API versions:
+
+- v1.0 – Generally available API endpoints
+- beta – Preview API endpoints that may change
+
+Beta APIs are useful for learning and experimentation but should not be assumed to have production-level stability.
+
+#### Observation 4 – Optional Profile Information
+
+Several profile collections returned empty arrays.
+
+These results indicate that no entries were returned for those collections and do not necessarily represent API errors.
+
+#### Observation 5 – Data Privacy
+
+Microsoft Graph responses may contain account identifiers, organizational relationships, email addresses, and other internal metadata.
+
+Public documentation should summarize technical findings without exposing complete tenant-specific API
+
+---
+
