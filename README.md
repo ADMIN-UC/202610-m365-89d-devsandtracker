@@ -990,3 +990,69 @@ The repository continues to prioritize accurate activity tracking, meaningful le
 ✅ Repository prepared for continued learning activities
 
 ---
+
+
+### UC Day 46 – 42 Days Remaining (December 09, 2026, Wednesday)
+
+- **Planned Date:** December 09, 2026 (42 days remaining)
+- **Actual Run:** December 09, 2026 21:23 GMT+8
+- **Status:** In Progress
+
+#### Summary
+
+UC Day 46 focused on the first practical Microsoft Graph Explorer activities within the current Microsoft 365 Developer Sandbox renewal cycle.
+
+The session continued the Microsoft Graph learning journey by moving from introductory concepts toward authenticated API exploration, request execution, and JSON response interpretation.
+
+Using Microsoft Graph Explorer, read-only API requests were explored to retrieve basic user information and extended profile data from the Developer Sandbox environment.
+
+The activity demonstrated practical Microsoft Graph functionality using available Sandbox capabilities without requiring SharePoint or OneDrive services.
+
+#### Activities Completed
+
+- Accessed Microsoft Graph Explorer
+- Authenticated using the Developer Sandbox account
+- Retrieved basic user information using Microsoft Graph v1.0
+- Explored extended profile information using Microsoft Graph beta
+- Reviewed JSON response structures and metadata
+- Examined populated, empty, and null response properties
+- Observed organizational and account-related profile information
+- Compared basic user properties with extended profile collections
+- Documented technical findings and learning observations
+- Reviewed privacy considerations for public repository documentation
+
+#### Notes
+
+The session focused exclusively on read-only Microsoft Graph API exploration.
+
+No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified during this activity.
+
+The Microsoft Graph beta endpoint was used for learning and observation purposes. Beta API capabilities may change and should not be assumed to provide production-level stability.
+
+Tenant-specific identifiers, email addresses, account details, and complete API responses were intentionally excluded from public repository documentation.
+
+Future learning activities will gradually explore query parameters, permissions, user collections, and additional supported Microsoft Graph capabilities.
+
+#### Outcome
+
+✅ Microsoft Graph Explorer accessed successfully
+
+✅ Developer Sandbox authentication completed
+
+✅ Basic user information retrieved
+
+✅ Extended profile information explored
+
+✅ JSON response structures reviewed
+
+✅ API version differences observed
+
+✅ Technical observations documented
+
+✅ Privacy-conscious documentation maintained
+
+✅ First practical Microsoft Graph exploration milestone achieved
+
+✅ Foundation established for future Graph API activities
+
+---
