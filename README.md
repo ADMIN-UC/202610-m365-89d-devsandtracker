@@ -1058,3 +1058,70 @@ Future learning activities will gradually explore query parameters, permissions,
 ✅ Foundation established for future Graph API activities
 
 ---
+
+
+### UC Day 47 – 41 Days Remaining (December 10, 2026, Thursday)
+
+- **Planned Date:** December 10, 2026 (41 days remaining)
+- **Actual Run:** December 10, 2026 17:22 GMT+8
+- **Status:** In Progress
+
+#### Summary
+
+UC Day 47 continued the Microsoft Graph learning journey through practical exploration of query parameters using Microsoft Graph Explorer.
+
+The session focused on understanding the $select query parameter and how it allows specific properties to be retrieved from Microsoft Graph resources.
+
+Two authenticated, read-only API requests were successfully executed using Microsoft Graph v1.0. The responses demonstrated how selecting different sets of user properties affects the information returned by the API.
+
+The activity provided practical experience in constructing Microsoft Graph queries, reviewing JSON responses, and interpreting API results.
+
+#### Activities Completed
+
+- Accessed Microsoft Graph Explorer using the Developer Sandbox account
+- Executed a basic $select query requesting two user properties
+- Executed an expanded $select query requesting four user properties
+- Confirmed successful HTTP 200 OK responses for both requests
+- Reviewed JSON response structures and OData metadata
+- Compared the returned properties between both requests
+- Observed how the $select parameter controls response content
+- Documented practical learning outcomes in learning-notes.md
+
+#### Notes
+
+The session focused exclusively on read-only Microsoft Graph API exploration.
+
+The following requests were successfully tested:
+
+1. GET /v1.0/me?$select=displayName,userPrincipalName
+2. GET /v1.0/me?$select=id,displayName,userPrincipalName,mail
+
+Both requests returned HTTP 200 OK responses.
+
+No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified during this session.
+
+Account-specific identifiers, email addresses, and other tenant-related information were excluded from public repository documentation.
+
+Future learning activities will gradually explore additional Microsoft Graph query parameters and supported API capabilities.
+
+#### Outcome
+
+✅ Microsoft Graph query parameter learning completed
+
+✅ Basic $select query executed successfully
+
+✅ Expanded $select query executed successfully
+
+✅ Two HTTP 200 OK responses confirmed
+
+✅ JSON response structures reviewed
+
+✅ Property selection behavior demonstrated
+
+✅ Practical learning outcomes documented
+
+✅ Privacy-conscious documentation maintained
+
+✅ Foundation established for future Microsoft Graph exploration
+
+---
