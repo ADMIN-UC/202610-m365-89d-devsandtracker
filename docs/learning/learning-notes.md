@@ -316,3 +316,108 @@ Public documentation should summarize technical findings without exposing comple
 
 ---
 
+
+## December 10, 2026 – Microsoft Graph Query Parameters (Phase 4)
+
+### Overview
+
+A practical Microsoft Graph Explorer learning session was conducted to understand how query parameters control the properties returned by Microsoft Graph API requests.
+
+The session focused on using the $select query parameter to retrieve specific user properties through authenticated, read-only requests.
+
+### Activities Completed
+
+- Accessed Microsoft Graph Explorer
+- Used the Microsoft Graph v1.0 API
+- Executed two read-only user-profile queries
+- Applied the $select query parameter
+- Compared responses containing different sets of properties
+- Reviewed JSON response structures
+- Confirmed successful HTTP 200 responses
+- Documented the behavior of selected user properties
+
+### Microsoft Graph Requests Explored
+
+#### Query 1 – Basic Property Selection
+
+GET https://graph.microsoft.com/v1.0/me?$select=displayName,userPrincipalName
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 387 ms
+- Requested Properties: 2
+- Outcome: Successful
+
+The response returned the requested displayName and userPrincipalName properties.
+
+#### Query 2 – Expanded Property Selection
+
+GET https://graph.microsoft.com/v1.0/me?$select=id,displayName,userPrincipalName,mail
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 462 ms
+- Requested Properties: 4
+- Outcome: Successful
+
+The response returned the requested id, displayName, userPrincipalName, and mail properties.
+
+### Key Learning Observations
+
+#### Observation 1 – Property Selection
+
+The $select query parameter allows specific properties to be requested from a Microsoft Graph resource.
+
+This helps applications retrieve relevant information without requesting unnecessary properties.
+
+#### Observation 2 – Response Customization
+
+The first request returned two selected user properties.
+
+The second request expanded the selection to four properties.
+
+This demonstrated how modifying the $select parameter changes the information included in the response.
+
+#### Observation 3 – JSON Response Structure
+
+Both responses contained:
+
+- OData metadata
+- Requested user properties
+- Property values returned by Microsoft Graph
+
+#### Observation 4 – Read-Only API Execution
+
+Both requests used the HTTP GET method.
+
+No user accounts, permissions, or Microsoft 365 resources were modified during the session.
+
+#### Observation 5 – Data Privacy
+
+The API responses contained account-specific information.
+
+Public documentation records the technical results without exposing actual user identifiers, email addresses, or tenant-specific values.
+
+### Learning Outcome
+
+The session successfully demonstrated practical usage of the Microsoft Graph $select query parameter.
+
+Two authenticated requests returned HTTP 200 OK responses and confirmed that selected user properties could be retrieved through Microsoft Graph Explorer.
+
+This activity strengthened understanding of query construction, response customization, and JSON interpretation.
+
+### Next Learning Direction
+
+Future learning activities may explore:
+
+- Additional Microsoft Graph query parameters
+- User collections
+- Basic filtering
+- Response pagination
+- Permission requirements
+
+Future activities will continue through gradual, read-only exploration before progressing to more advanced development exercises.
+
+---
