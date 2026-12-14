@@ -1183,3 +1183,73 @@ All activities will continue to be documented according to actual participation 
 ✅ Repository prepared for future learning activities
 
 ---
+
+
+### UC Day 51 – 37 Days Remaining (December 14, 2026, Monday)
+
+- **Planned Date:** December 14, 2026 (37 days remaining)
+- **Actual Run:** December 14, 2026 15:50 GMT+8
+- **Status:** In Progress
+
+#### Summary
+
+UC Day 51 continued the Microsoft Graph learning journey through practical exploration of user collection queries and query parameter combinations using Microsoft Graph Explorer.
+
+The session focused on understanding how the $top parameter limits the requested number of records and how combining $top with $select allows more precise control over the information returned by Microsoft Graph.
+
+Two authenticated, read-only API requests were successfully executed using Microsoft Graph v1.0.
+
+The activity provided practical experience in retrieving user collections, examining JSON responses, and comparing default user properties with explicitly selected properties.
+
+#### Activities Completed
+
+- Accessed Microsoft Graph Explorer using the Developer Sandbox account
+- Executed a user collection query using the $top parameter
+- Retrieved three user records from a request specifying a maximum of five
+- Executed a combined $top and $select query
+- Retrieved three user records containing two selected properties
+- Compared default and selected user properties
+- Reviewed JSON response structures and OData metadata
+- Observed how query parameters affect API responses
+- Documented practical learning outcomes in learning-notes.md
+
+#### Notes
+
+The following Microsoft Graph requests were successfully explored:
+
+1. GET /v1.0/users?$top=5
+2. GET /v1.0/users?$top=5&$select=displayName,userPrincipalName
+
+Both requests returned three user records.
+
+The first request demonstrated how $top specifies the maximum number of records requested.
+
+The second request demonstrated how $top and $select can be combined to control both the requested record count and the returned properties.
+
+The session focused exclusively on read-only API exploration. No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified.
+
+Actual user identifiers, email addresses, phone numbers, and other tenant-specific information were excluded from public documentation.
+
+#### Outcome
+
+✅ Microsoft Graph user collection exploration completed
+
+✅ $top query parameter successfully tested
+
+✅ Combined $top and $select query executed successfully
+
+✅ Three user records returned in both exercises
+
+✅ Default and selected properties compared
+
+✅ JSON response structures reviewed
+
+✅ Query parameter behavior demonstrated
+
+✅ Practical learning outcomes documented
+
+✅ Privacy-conscious documentation maintained
+
+✅ Foundation established for future Microsoft Graph queries
+
+---
