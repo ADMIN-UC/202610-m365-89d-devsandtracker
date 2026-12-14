@@ -421,3 +421,115 @@ Future learning activities may explore:
 Future activities will continue through gradual, read-only exploration before progressing to more advanced development exercises.
 
 ---
+
+
+## December 14, 2026 – Microsoft Graph User Collection Query Parameters (Phase 5)
+
+### Overview
+
+A practical Microsoft Graph Explorer learning session was conducted to explore user collection queries and understand how multiple query parameters can be combined to control API responses.
+
+The session focused on the $top and $select query parameters using authenticated, read-only Microsoft Graph v1.0 requests.
+
+### Activities Completed
+
+- Accessed Microsoft Graph Explorer
+- Executed two read-only user collection queries
+- Explored the $top query parameter
+- Combined $top and $select within a single request
+- Reviewed JSON response structures
+- Compared default and selected user properties
+- Examined OData metadata
+- Documented practical learning outcomes
+
+### Microsoft Graph Requests Explored
+
+#### Phase 5.1 – User Collection with $top
+
+GET https://graph.microsoft.com/v1.0/users?$top=5
+
+Result:
+
+- Requested Maximum: 5 user records
+- Records Returned: 3
+- Response Format: JSON
+- Outcome: Successful
+
+The response returned three user records containing default user properties.
+
+This demonstrated that $top specifies the maximum number of records requested rather than guaranteeing that the requested number will be returned.
+
+#### Phase 5.2 – Combining $top and $select
+
+GET https://graph.microsoft.com/v1.0/users?$top=5&$select=displayName,userPrincipalName
+
+Result:
+
+- Requested Maximum: 5 user records
+- Records Returned: 3
+- Selected Properties: 2
+- Response Format: JSON
+- Outcome: Successful
+
+The response returned three user records containing the requested displayName and userPrincipalName properties.
+
+### Key Learning Observations
+
+#### Observation 1 – Limiting Collection Results
+
+The $top query parameter allows a request to specify the maximum number of records to retrieve.
+
+The actual number returned may be lower than the requested maximum.
+
+#### Observation 2 – Combining Query Parameters
+
+Microsoft Graph supports combining query parameters within a single request.
+
+The $top parameter controls the requested number of records, while $select determines which properties are included.
+
+#### Observation 3 – Response Structure
+
+User collection responses contain a value array representing the returned user records.
+
+The responses also include OData metadata describing the resource and selected properties.
+
+#### Observation 4 – Default and Selected Properties
+
+The first request returned default user properties.
+
+The second request returned only the two explicitly selected properties.
+
+This demonstrated how query construction affects the information included in API responses.
+
+#### Observation 5 – Read-Only Exploration
+
+Both requests used the HTTP GET method.
+
+No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified during the session.
+
+#### Observation 6 – Privacy-Conscious Documentation
+
+The API responses contained account-specific information.
+
+Public documentation records the technical findings without exposing actual user identifiers, email addresses, phone numbers, or tenant-specific values.
+
+### Learning Outcome
+
+The session successfully demonstrated practical usage of the Microsoft Graph $top query parameter and its combination with $select.
+
+The activity strengthened understanding of user collection queries, response customization, JSON interpretation, and efficient retrieval of selected information.
+
+### Next Learning Direction
+
+Future Microsoft Graph activities may explore:
+
+- Additional query parameters
+- User collection filtering
+- Sorting query results
+- Pagination concepts
+- Permission requirements
+- Structured reporting opportunities
+
+Future learning will continue through gradual, read-only API exploration.
+
+---
