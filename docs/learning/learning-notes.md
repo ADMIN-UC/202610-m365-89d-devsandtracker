@@ -533,3 +533,128 @@ Future Microsoft Graph activities may explore:
 Future learning will continue through gradual, read-only API exploration.
 
 ---
+
+
+## December 16, 2026 – Microsoft Graph Filtering Queries (Phase 6)
+
+### Overview
+
+A practical Microsoft Graph Explorer learning session was conducted to explore the $filter query parameter and understand how conditional expressions can be used to retrieve matching user records.
+
+The session focused on comparing enabled and disabled user accounts through authenticated, read-only Microsoft Graph v1.0 requests.
+
+### Activities Completed
+
+- Accessed Microsoft Graph Explorer
+- Executed two read-only user collection queries
+- Applied the $filter query parameter
+- Explored the accountEnabled property
+- Compared enabled and disabled account filtering
+- Combined $filter and $select query parameters
+- Reviewed JSON response structures
+- Examined successful responses with and without matching records
+- Documented practical learning outcomes
+
+### Microsoft Graph Requests Explored
+
+#### Phase 6.1 – Filtering Enabled User Accounts
+
+GET https://graph.microsoft.com/v1.0/users?$filter=accountEnabled eq true&$select=displayName,accountEnabled
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 464 ms
+- Records Returned: 3
+- Filter Condition: accountEnabled eq true
+- Outcome: Successful
+
+The response returned three user records with accountEnabled set to true.
+
+This demonstrated how the $filter parameter can retrieve records matching a specified condition.
+
+#### Phase 6.2 – Filtering Disabled User Accounts
+
+GET https://graph.microsoft.com/v1.0/users?$filter=accountEnabled eq false&$select=displayName,accountEnabled
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 622 ms
+- Records Returned: 0
+- Filter Condition: accountEnabled eq false
+- Outcome: Successful
+
+The response returned an empty value array, indicating that no matching disabled user records were returned in the response.
+
+### Key Learning Observations
+
+#### Observation 1 – Conditional Filtering
+
+The $filter query parameter allows Microsoft Graph requests to retrieve resources that match specified conditions.
+
+The eq operator represents an equality comparison.
+
+#### Observation 2 – Boolean Properties
+
+The accountEnabled property uses Boolean values:
+
+- true – Account is enabled
+- false – Account is disabled
+
+These values can be used in filtering expressions.
+
+#### Observation 3 – Combining Query Parameters
+
+The session demonstrated that $filter and $select can be combined within a single request.
+
+The $filter parameter determines which records match the condition, while $select determines which properties are returned.
+
+#### Observation 4 – Successful Empty Responses
+
+A successful HTTP 200 response may contain an empty value array.
+
+This indicates that no matching records were returned and does not automatically represent an API error.
+
+#### Observation 5 – Response Interpretation
+
+The first request returned three matching enabled user records.
+
+The second request returned no matching disabled user records.
+
+These results describe the responses observed during the session and do not establish the complete account inventory of the tenant.
+
+#### Observation 6 – Read-Only Exploration
+
+Both requests used the HTTP GET method.
+
+No user accounts, account statuses, permissions, or Microsoft 365 resources were modified.
+
+#### Observation 7 – Privacy-Conscious Documentation
+
+The API responses contained account-related information.
+
+Public documentation records the technical findings without exposing actual usernames, email addresses, identifiers, or other tenant-specific values.
+
+### Learning Outcome
+
+The session successfully demonstrated practical usage of the Microsoft Graph $filter query parameter.
+
+Two authenticated requests returned HTTP 200 OK responses and demonstrated the difference between successful queries containing matching records and successful queries returning empty collections.
+
+The activity strengthened understanding of conditional filtering, Boolean properties, query parameter combinations, and JSON response interpretation.
+
+### Next Learning Direction
+
+Future Microsoft Graph activities may explore:
+
+- Additional filtering conditions
+- Comparison operators
+- Sorting query results
+- Pagination concepts
+- Permission requirements
+- Structured reporting opportunities
+
+Future learning will continue through gradual, read-only Microsoft Graph exploration.
+
+---
