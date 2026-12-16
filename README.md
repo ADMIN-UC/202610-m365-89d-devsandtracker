@@ -1259,3 +1259,77 @@ Actual user identifiers, email addresses, phone numbers, and other tenant-specif
 ✅ Foundation established for future Microsoft Graph queries
 
 ---
+
+
+### UC Day 53 – 35 Days Remaining (December 16, 2026, Wednesday)
+
+- **Planned Date:** December 16, 2026 (35 days remaining)
+- **Actual Run:** December 16, 2026 22:15 GMT+8
+- **Status:** In Progress
+
+#### Summary
+
+UC Day 53 continued the Microsoft Graph learning journey through practical exploration of conditional filtering using Microsoft Graph Explorer.
+
+The session focused on understanding the $filter query parameter and how conditional expressions can be used to retrieve user records based on specific account properties.
+
+Two authenticated, read-only Microsoft Graph v1.0 requests were successfully executed to compare enabled and disabled user account filtering.
+
+The activity provided practical experience in constructing conditional queries, interpreting JSON responses, and understanding the difference between successful responses containing matching records and successful responses returning empty collections.
+
+#### Activities Completed
+
+- Accessed Microsoft Graph Explorer using the Developer Sandbox account
+- Executed a query filtering enabled user accounts
+- Retrieved three matching records with accountEnabled set to true
+- Executed a query filtering disabled user accounts
+- Received a successful response containing an empty value array
+- Combined $filter and $select query parameters
+- Reviewed Boolean properties and equality expressions
+- Compared populated and empty JSON response collections
+- Documented practical learning outcomes in learning-notes.md
+
+#### Notes
+
+The following Microsoft Graph requests were successfully explored:
+
+1. GET /v1.0/users?$filter=accountEnabled eq true&$select=displayName,accountEnabled
+2. GET /v1.0/users?$filter=accountEnabled eq false&$select=displayName,accountEnabled
+
+Both requests returned HTTP 200 OK responses.
+
+The first request returned three matching enabled user records.
+
+The second request returned no matching disabled user records.
+
+These results reflect the responses observed during the session and do not establish the complete account inventory of the Developer Sandbox environment.
+
+The session focused exclusively on read-only API exploration. No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified.
+
+Actual user identifiers, email addresses, and other tenant-specific information were excluded from public documentation.
+
+#### Outcome
+
+✅ Microsoft Graph filtering exploration completed
+
+✅ $filter query parameter successfully tested
+
+✅ Enabled account filtering returned three matching records
+
+✅ Disabled account filtering returned an empty collection
+
+✅ Two HTTP 200 OK responses confirmed
+
+✅ Boolean filtering and equality expressions reviewed
+
+✅ $filter and $select parameter combination demonstrated
+
+✅ JSON response interpretation improved
+
+✅ Practical learning outcomes documented
+
+✅ Privacy-conscious documentation maintained
+
+✅ Foundation established for future Microsoft Graph filtering activities
+
+---
