@@ -1335,3 +1335,83 @@ Actual user identifiers, email addresses, and other tenant-specific information 
 ✅ Foundation established for future Microsoft Graph filtering activities
 
 ---
+
+
+### UC Day 55 – 33 Days Remaining (December 18, 2026, Friday)
+
+- **Planned Date:** December 18, 2026 (33 days remaining)
+- **Actual Run:** December 18, 2026 06:56 GMT+8
+- **Status:** In Progress
+
+#### Summary
+
+UC Day 55 continued the Microsoft Graph learning journey through practical exploration of user collection sorting, resource counting, and advanced query troubleshooting using Microsoft Graph Explorer.
+
+The session focused on understanding the $orderby query parameter, comparing ascending and descending sorting behavior, and exploring the /users/$count endpoint.
+
+During the count exercise, an initial HTTP 400 error was encountered due to a missing request header. The error was investigated, the required header was identified, and the request was successfully executed after applying the correction.
+
+The activity provided practical experience in constructing Microsoft Graph queries, interpreting API responses, and resolving request configuration errors.
+
+#### Activities Completed
+
+- Accessed Microsoft Graph Explorer using the Developer Sandbox account
+- Executed an ascending user sorting query
+- Executed a descending user sorting query
+- Combined $orderby and $select query parameters
+- Reviewed sorted JSON responses
+- Explored the /users/$count endpoint
+- Encountered an HTTP 400 Request_UnsupportedQuery error
+- Investigated the error message and identified the missing request header
+- Added the ConsistencyLevel: eventual header
+- Successfully executed the corrected user count request
+- Reviewed the numeric count response
+- Documented practical learning and troubleshooting outcomes
+
+#### Notes
+
+The following Microsoft Graph requests were explored:
+
+1. GET /v1.0/users?$orderby=displayName asc&$select=displayName
+2. GET /v1.0/users?$orderby=displayName desc&$select=displayName
+3. GET /v1.0/users/$count
+
+Both sorting requests returned HTTP 200 OK responses and three user records in their respective sorting orders.
+
+The initial count request returned HTTP 400 Bad Request because the ConsistencyLevel: eventual header was missing.
+
+After adding the required header, the count request returned HTTP 200 OK with a numeric result of three.
+
+The count result reflects the response observed during the session and is subject to eventual consistency behavior.
+
+All activities were performed using read-only Microsoft Graph API requests. No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified.
+
+Actual account identifiers, email addresses, and other tenant-specific information were excluded from public documentation.
+
+#### Outcome
+
+✅ Microsoft Graph sorting exploration completed
+
+✅ Ascending and descending sorting successfully tested
+
+✅ $orderby and $select combination demonstrated
+
+✅ User collection counting explored
+
+✅ HTTP 400 error investigated
+
+✅ Missing request header identified
+
+✅ ConsistencyLevel header successfully applied
+
+✅ Corrected count request returned HTTP 200 OK
+
+✅ Practical API troubleshooting experience gained
+
+✅ Learning outcomes documented
+
+✅ Privacy-conscious documentation maintained
+
+✅ Foundation established for future Microsoft Graph development activities
+
+---
