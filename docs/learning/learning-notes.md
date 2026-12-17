@@ -658,3 +658,162 @@ Future Microsoft Graph activities may explore:
 Future learning will continue through gradual, read-only Microsoft Graph exploration.
 
 ---
+
+
+## December 18, 2026 – Microsoft Graph Sorting, Counting, and Advanced Query Troubleshooting (Phases 7–8)
+
+### Overview
+
+A practical Microsoft Graph Explorer learning session was conducted to explore user collection sorting, record counting, and advanced query requirements.
+
+The session focused on using the $orderby query parameter, retrieving user collection counts, and troubleshooting an API request error caused by a missing HTTP request header.
+
+All exercises were performed using authenticated, read-only Microsoft Graph v1.0 requests.
+
+### Activities Completed
+
+- Accessed Microsoft Graph Explorer
+- Executed ascending and descending user sorting queries
+- Applied the $orderby query parameter
+- Combined $orderby and $select
+- Reviewed sorted JSON responses
+- Explored the /users/$count endpoint
+- Encountered and investigated an HTTP 400 error
+- Identified a missing request header
+- Added the required ConsistencyLevel header
+- Successfully executed the corrected count request
+- Reviewed the difference between JSON collection responses and numeric count responses
+
+### Microsoft Graph Requests Explored
+
+#### Phase 7.1 – Ascending User Sorting
+
+GET https://graph.microsoft.com/v1.0/users?$orderby=displayName asc&$select=displayName
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 551 ms
+- Records Returned: 3
+- Sorting Direction: Ascending
+- Outcome: Successful
+
+The response returned three user records sorted alphabetically by displayName.
+
+#### Phase 7.2 – Descending User Sorting
+
+GET https://graph.microsoft.com/v1.0/users?$orderby=displayName desc&$select=displayName
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 1,714 ms
+- Records Returned: 3
+- Sorting Direction: Descending
+- Outcome: Successful
+
+The response returned three user records sorted in reverse alphabetical order.
+
+#### Phase 8.1 – User Collection Count
+
+GET https://graph.microsoft.com/v1.0/users/$count
+
+Initial Result:
+
+- HTTP Status: 400 Bad Request
+- Error Code: Request_UnsupportedQuery
+- Cause: Missing ConsistencyLevel request header
+- Outcome: Request unsuccessful
+
+The initial request returned an error indicating that the raw count operation required the ConsistencyLevel: eventual header.
+
+### Troubleshooting and Resolution
+
+The request was reviewed to identify the cause of the error.
+
+The following HTTP request header was added:
+
+Header Name: ConsistencyLevel
+Header Value: eventual
+
+The same request was executed again.
+
+Corrected Result:
+
+- HTTP Status: 200 OK
+- Response Time: 893 ms
+- Returned Count: 3
+- Outcome: Successful
+
+The corrected request returned a numeric count rather than a JSON user collection.
+
+### Key Learning Observations
+
+#### Observation 1 – Sorting User Collections
+
+The $orderby query parameter controls the sorting order of returned resources.
+
+The asc keyword specifies ascending order, while desc specifies descending order.
+
+#### Observation 2 – Combining Query Parameters
+
+The $orderby and $select query parameters can be combined to control both sorting and returned properties.
+
+#### Observation 3 – Counting Resources
+
+The /users/$count endpoint returns a numeric count of user resources.
+
+Unlike collection queries, the raw count response does not contain a JSON value array.
+
+#### Observation 4 – Advanced Query Requirements
+
+Certain Microsoft Graph directory queries require additional HTTP request headers.
+
+The ConsistencyLevel: eventual header was necessary for the raw user count request performed during this session.
+
+#### Observation 5 – Error Interpretation
+
+The initial HTTP 400 response provided a specific error code and explanation.
+
+Reviewing the error message allowed the missing header requirement to be identified and corrected.
+
+#### Observation 6 – Eventual Consistency
+
+The eventual consistency setting allows supported advanced queries to use an index that may not immediately reflect recent directory changes.
+
+Returned counts should therefore be interpreted with this behavior in mind.
+
+#### Observation 7 – Read-Only Exploration
+
+All requests used the HTTP GET method.
+
+No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified during the session.
+
+#### Observation 8 – Privacy-Conscious Documentation
+
+The API responses contained account-related information.
+
+Public documentation records the technical findings without exposing actual usernames, email addresses, account identifiers, or tenant-specific values.
+
+### Learning Outcome
+
+The session successfully demonstrated Microsoft Graph user collection sorting, resource counting, and practical API troubleshooting.
+
+The activity reinforced the importance of understanding query parameters, HTTP request headers, API error messages, and response formats.
+
+Resolving the initial count request error provided valuable experience in diagnosing and correcting Microsoft Graph request configuration issues.
+
+### Next Learning Direction
+
+Future Microsoft Graph activities may explore:
+
+- Additional advanced query parameters
+- Filtering and sorting combinations
+- Pagination concepts
+- Permission requirements
+- Structured user inventory reporting
+- Read-only Microsoft Graph application development
+
+Future learning will continue through gradual, practical API exploration.
+
+---
