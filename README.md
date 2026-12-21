@@ -1421,3 +1421,75 @@ Actual account identifiers, email addresses, and other tenant-specific informati
 ✅ Foundation established for future Microsoft Graph development activities
 
 ---
+
+
+### UC Day 58 – 30 Days Remaining (December 21, 2026, Monday)
+
+- **Planned Date:** December 21, 2026 (30 days remaining)
+- **Actual Run:** December 21, 2026 21:51 GMT+8
+- **Status:** In Progress
+
+#### Summary
+
+UC Day 58 continued the Microsoft Graph learning journey through practical exploration of API pagination and continuation links using Microsoft Graph Explorer.
+
+The session focused on understanding how Microsoft Graph retrieves collection results across multiple response pages using the @odata.nextLink property and $skiptoken values.
+
+Three authenticated, read-only Microsoft Graph v1.0 requests were successfully executed to retrieve user collection results across three sequential pages.
+
+The activity provided practical experience in following continuation URLs, interpreting paginated JSON responses, and identifying the final page of a collection retrieval sequence.
+
+#### Activities Completed
+
+- Accessed Microsoft Graph Explorer using the Developer Sandbox account
+- Executed a user collection query requesting one record per page
+- Retrieved the first page containing one user record
+- Identified the @odata.nextLink continuation property
+- Reviewed the continuation URL containing a $skiptoken
+- Followed the continuation link to retrieve the second page
+- Retrieved the third page using the next continuation URL
+- Confirmed the absence of @odata.nextLink on the final page
+- Reviewed JSON response structures and OData metadata
+- Documented practical pagination learning outcomes in learning-notes.md
+
+#### Notes
+
+The initial Microsoft Graph request was:
+
+GET /v1.0/users?$top=1&$select=displayName
+
+The request returned HTTP 200 OK with one user record and an @odata.nextLink continuation URL.
+
+The continuation URL was followed to retrieve the second page, which also returned HTTP 200 OK with one user record and another continuation link.
+
+The third request returned HTTP 200 OK with one user record and no additional @odata.nextLink property, indicating the completion of pagination for the current query.
+
+The exercise demonstrated how Microsoft Graph manages multi-page responses and how continuation URLs can be used to retrieve additional collection results.
+
+All activities were performed using read-only Microsoft Graph API requests. No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified.
+
+Actual usernames, email addresses, account identifiers, and pagination token values were excluded from public documentation.
+
+#### Outcome
+
+✅ Microsoft Graph pagination exploration completed
+
+✅ Three sequential API responses retrieved successfully
+
+✅ @odata.nextLink continuation behavior demonstrated
+
+✅ $skiptoken usage observed
+
+✅ Final page identified successfully
+
+✅ JSON response structures reviewed
+
+✅ Read-only API exploration maintained
+
+✅ Practical learning outcomes documented
+
+✅ Privacy-conscious documentation preserved
+
+✅ Foundation established for future Microsoft Graph reporting and automation activities
+
+---
