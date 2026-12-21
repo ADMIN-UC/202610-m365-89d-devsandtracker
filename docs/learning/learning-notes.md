@@ -817,3 +817,141 @@ Future Microsoft Graph activities may explore:
 Future learning will continue through gradual, practical API exploration.
 
 ---
+
+
+## December 21, 2026 – Microsoft Graph Pagination and Continuation Links (Phase 9)
+
+### Overview
+
+A practical Microsoft Graph Explorer learning session was conducted to explore pagination and understand how Microsoft Graph retrieves collection results across multiple response pages.
+
+The session focused on using the $top query parameter, following @odata.nextLink continuation URLs, and observing how Microsoft Graph manages pagination through $skiptoken values.
+
+All exercises were performed using authenticated, read-only Microsoft Graph v1.0 requests.
+
+### Activities Completed
+
+- Accessed Microsoft Graph Explorer
+- Executed a user collection query with a one-record page limit
+- Retrieved the first page of user results
+- Identified the @odata.nextLink property
+- Examined the continuation URL containing a $skiptoken
+- Followed the continuation link to retrieve the second page
+- Followed another continuation link to retrieve the third page
+- Observed the absence of @odata.nextLink on the final page
+- Reviewed JSON response structures and OData metadata
+- Documented practical pagination learning outcomes
+
+### Microsoft Graph Request Explored
+
+#### Phase 9.1 – Initial User Collection Request
+
+GET https://graph.microsoft.com/v1.0/users?$top=1&$select=displayName
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 405 ms
+- Records Returned: 1
+- @odata.nextLink: Present
+- Outcome: Successful
+
+The response returned one user record and included a continuation URL for retrieving additional results.
+
+#### Phase 9.2 – Second Page Retrieval
+
+The @odata.nextLink returned by the first request was followed using Microsoft Graph Explorer.
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 534 ms
+- Records Returned: 1
+- @odata.nextLink: Present
+- Outcome: Successful
+
+The response returned another user record and provided an additional continuation URL.
+
+#### Phase 9.3 – Final Page Retrieval
+
+The @odata.nextLink returned by the second response was followed.
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 586 ms
+- Records Returned: 1
+- @odata.nextLink: Not Present
+- Outcome: Successful
+
+The response returned the final user record for the query without providing another continuation URL.
+
+### Key Learning Observations
+
+#### Observation 1 – Pagination Behavior
+
+Microsoft Graph can return collection results across multiple response pages.
+
+Pagination allows applications to retrieve data incrementally rather than receiving an entire collection in one response.
+
+#### Observation 2 – Continuation Links
+
+The @odata.nextLink property provides a URL that can be used to retrieve the next page of results.
+
+Applications should follow the continuation URL returned by Microsoft Graph rather than manually constructing pagination tokens.
+
+#### Observation 3 – Skip Tokens
+
+The $skiptoken value is used by Microsoft Graph to maintain pagination state.
+
+The token should be treated as an opaque value and should not be manually modified.
+
+#### Observation 4 – Final Page Identification
+
+The final response did not contain @odata.nextLink.
+
+This indicated that no additional pages were available for the current query.
+
+#### Observation 5 – Response Structure
+
+Each page returned a JSON response containing:
+
+- OData metadata
+- A value array
+- One user record
+- An optional continuation URL
+
+#### Observation 6 – Read-Only API Exploration
+
+All requests used the HTTP GET method.
+
+No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified during the session.
+
+#### Observation 7 – Privacy-Conscious Documentation
+
+The API responses contained account-specific information.
+
+Public documentation records query behavior and technical findings without exposing actual usernames, email addresses, account identifiers, or pagination token values.
+
+### Learning Outcome
+
+The session successfully demonstrated Microsoft Graph pagination through three sequential API responses.
+
+The activity provided practical experience in identifying continuation links, following pagination URLs, interpreting response structures, and determining when a collection retrieval sequence is complete.
+
+This learning establishes a foundation for future Microsoft Graph reporting, automation, and application-development activities involving larger data collections.
+
+### Next Learning Direction
+
+Future Microsoft Graph activities may explore:
+
+- Pagination with additional query parameters
+- Collection filtering and sorting combinations
+- Larger result sets
+- Query response handling
+- Permission requirements
+- Structured reporting and automation
+
+Future learning will continue through gradual, read-only Microsoft Graph exploration.
+
+---
