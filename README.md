@@ -1495,3 +1495,92 @@ Actual usernames, email addresses, account identifiers, and pagination token val
 ✅ Foundation established for future Microsoft Graph reporting and automation activities
 
 ---
+
+
+### UC Day 59 – 29 Days Remaining (December 22, 2026, Tuesday)
+
+- **Planned Date:** December 22, 2026 (29 days remaining)
+- **Actual Run:** December 22, 2026 20:01 GMT+8
+- **Status:** In Progress
+
+#### Summary
+
+UC Day 59 continued the Microsoft Graph learning journey through practical development and troubleshooting of structured user inventory queries using Microsoft Graph Explorer.
+
+The session focused on retrieving selected user properties, applying filtering and sorting parameters, and exploring collection counting capabilities.
+
+An initial structured inventory query was successfully executed, returning selected user properties in ascending alphabetical order.
+
+During subsequent testing, a combined filtering and sorting request returned HTTP 400 errors. Additional troubleshooting was performed by reviewing request configurations, applying advanced query parameters, and isolating query components through controlled testing.
+
+The session successfully demonstrated filtering, property selection, and counting capabilities while identifying an unresolved limitation involving the combined filtering and sorting request.
+
+#### Activities Completed
+
+- Accessed Microsoft Graph Explorer using the Developer Sandbox account
+- Executed a structured user inventory query
+- Retrieved three user records with selected properties
+- Applied ascending sorting to user records
+- Tested combined filtering, selection, and sorting parameters
+- Encountered HTTP 400 Request_UnsupportedQuery errors
+- Reviewed error messages and request configurations
+- Applied the ConsistencyLevel: eventual request header
+- Tested advanced query parameters using $count=true
+- Performed controlled troubleshooting by isolating query components
+- Successfully executed filtering and property selection
+- Successfully combined filtering, selection, and counting
+- Documented successful results and unresolved query behavior
+
+#### Notes
+
+The following Microsoft Graph requests were explored:
+
+1. GET /v1.0/users?$select=displayName,userPrincipalName,accountEnabled&$orderby=displayName asc
+
+2. GET /v1.0/users?$filter=accountEnabled eq true&$select=displayName,userPrincipalName,accountEnabled&$orderby=displayName asc
+
+3. GET /v1.0/users?$filter=accountEnabled eq true&$select=displayName,accountEnabled
+
+4. GET /v1.0/users?$filter=accountEnabled eq true&$select=displayName,accountEnabled&$count=true
+
+The initial structured inventory query returned HTTP 200 OK with three user records sorted alphabetically.
+
+The combined filtering and sorting request returned HTTP 400 Request_UnsupportedQuery with a sorting-related error.
+
+Adding advanced query parameters and the ConsistencyLevel header did not resolve the sorting error during the session.
+
+Subsequent simplified requests successfully returned three enabled user records, and the count-enabled request returned @odata.count with a value of three.
+
+The exact cause of the combined filtering and sorting behavior remains unresolved and may require further investigation.
+
+All activities were performed using read-only Microsoft Graph API requests. No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified.
+
+Actual usernames, email addresses, account identifiers, and other tenant-specific information were excluded from public documentation.
+
+#### Outcome
+
+✅ Structured user inventory query executed successfully
+
+✅ Selected user properties retrieved
+
+✅ Ascending sorting demonstrated
+
+✅ Combined filtering and sorting behavior investigated
+
+✅ HTTP 400 errors documented
+
+✅ Advanced query parameters reviewed
+
+✅ Controlled troubleshooting performed
+
+✅ Filtering and property selection validated
+
+✅ Filtering and counting combination validated
+
+✅ Unresolved query behavior preserved for future investigation
+
+✅ Practical Microsoft Graph development experience gained
+
+✅ Privacy-conscious documentation maintained
+
+---
