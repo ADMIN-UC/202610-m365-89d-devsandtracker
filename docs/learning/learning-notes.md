@@ -955,3 +955,174 @@ Future Microsoft Graph activities may explore:
 Future learning will continue through gradual, read-only Microsoft Graph exploration.
 
 ---
+
+
+## December 22, 2026 – Microsoft Graph User Inventory Query Development and Troubleshooting (Phase 10)
+
+### Overview
+
+A practical Microsoft Graph Explorer development session was conducted to explore structured user inventory queries and evaluate the behavior of combined Microsoft Graph query parameters.
+
+The session focused on retrieving selected user properties, filtering enabled accounts, sorting user records, and obtaining collection counts.
+
+The activity also included troubleshooting HTTP 400 errors encountered when combining certain query parameters.
+
+All exercises were performed using authenticated, read-only Microsoft Graph v1.0 requests.
+
+### Activities Completed
+
+- Accessed Microsoft Graph Explorer
+- Executed a structured user inventory query
+- Retrieved selected user properties
+- Applied ascending sorting
+- Combined filtering, property selection, and sorting
+- Encountered HTTP 400 Request_UnsupportedQuery errors
+- Reviewed error messages and request configurations
+- Applied advanced query parameters
+- Verified the ConsistencyLevel request header
+- Isolated query components through controlled testing
+- Successfully executed filtering and property selection
+- Successfully combined filtering, selection, and counting
+- Documented successful results and unresolved query behavior
+
+### Microsoft Graph Requests Explored
+
+#### Phase 10.1 – Structured User Inventory
+
+GET https://graph.microsoft.com/v1.0/users?$select=displayName,userPrincipalName,accountEnabled&$orderby=displayName asc
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 407 ms
+- Records Returned: 3
+- Selected Properties: 3
+- Sorting Direction: Ascending
+- Outcome: Successful
+
+The response returned three user records containing selected properties, sorted alphabetically by displayName.
+
+#### Phase 10.2 – Combined Filtering and Sorting
+
+GET https://graph.microsoft.com/v1.0/users?$filter=accountEnabled eq true&$select=displayName,userPrincipalName,accountEnabled&$orderby=displayName asc
+
+Initial Result:
+
+- HTTP Status: 400 Bad Request
+- Error Code: Request_UnsupportedQuery
+- Error Message: Sorting not supported for current query
+- Outcome: Unsuccessful
+
+An advanced query variation was also tested by adding:
+
+$count=true
+
+and the request header:
+
+ConsistencyLevel: eventual
+
+The request continued to return HTTP 400 with the same sorting-related error.
+
+### Troubleshooting Activities
+
+To isolate the issue, the combined query was simplified through controlled testing.
+
+#### Test 1 – Filtering and Property Selection
+
+GET https://graph.microsoft.com/v1.0/users?$filter=accountEnabled eq true&$select=displayName,accountEnabled
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 520 ms
+- Records Returned: 3
+- Outcome: Successful
+
+The response returned three enabled user records.
+
+#### Test 2 – Filtering, Selection, and Counting
+
+GET https://graph.microsoft.com/v1.0/users?$filter=accountEnabled eq true&$select=displayName,accountEnabled&$count=true
+
+Request Header:
+
+ConsistencyLevel: eventual
+
+Result:
+
+- HTTP Status: 200 OK
+- Response Time: 484 ms
+- @odata.count: 3
+- Records Returned: 3
+- Outcome: Successful
+
+The response successfully returned the matching records and collection count.
+
+### Key Learning Observations
+
+#### Observation 1 – Structured Inventory Queries
+
+Microsoft Graph can retrieve selected user properties in a structured collection response.
+
+The $select and $orderby parameters were successfully combined during the initial inventory query.
+
+#### Observation 2 – Query Combination Behavior
+
+The combined filtering and sorting request returned HTTP 400.
+
+The error persisted after adding advanced query parameters and the ConsistencyLevel header.
+
+The exact cause of the sorting limitation remains unresolved.
+
+#### Observation 3 – Controlled Troubleshooting
+
+Removing query components and testing them separately helped identify combinations that worked successfully.
+
+This approach reduced assumptions and provided clearer evidence about request behavior.
+
+#### Observation 4 – Advanced Query Requirements
+
+The ConsistencyLevel: eventual header and $count=true parameter were successfully used with filtering and property selection.
+
+These settings support certain advanced Microsoft Graph directory queries.
+
+#### Observation 5 – Response Interpretation
+
+Successful requests returned JSON collections containing matching user records.
+
+The count-enabled request also returned an @odata.count property.
+
+#### Observation 6 – Read-Only Exploration
+
+All requests used the HTTP GET method.
+
+No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified.
+
+#### Observation 7 – Privacy-Conscious Documentation
+
+The API responses contained account-specific information.
+
+Public documentation records technical findings without exposing actual usernames, email addresses, account identifiers, or tenant-specific values.
+
+### Learning Outcome
+
+The session successfully demonstrated structured Microsoft Graph user inventory retrieval, filtering, property selection, counting, and practical API troubleshooting.
+
+The combined filtering and sorting behavior remains unresolved and may require further investigation during a future learning session.
+
+The activity reinforced the importance of controlled testing, error interpretation, and documenting both successful and unsuccessful API requests.
+
+### Next Learning Direction
+
+Future activities may explore:
+
+- Further investigation of filtering and sorting combinations
+- Microsoft Graph advanced query limitations
+- Alternative query construction methods
+- Pagination for structured inventory reports
+- Read-only application development
+- User inventory report generation
+
+Future learning will continue through practical, evidence-based Microsoft Graph exploration.
+
+---
