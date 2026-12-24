@@ -1588,3 +1588,84 @@ Actual usernames, email addresses, account identifiers, and other tenant-specifi
 ✅ Privacy-conscious documentation maintained
 
 ---
+
+
+### UC Day 61 – 27 Days Remaining (December 24, 2026, Thursday)
+
+- **Planned Date:** December 24, 2026 (27 days remaining)
+- **Actual Run:** December 24, 2026 18:22 GMT+8
+- **Status:** In Progress
+
+#### Summary
+
+UC Day 61 continued the Microsoft Graph learning journey through practical validation of a structured user inventory request using Microsoft Graph Explorer.
+
+The session focused on retrieving selected user properties, reviewing JSON response structures, and evaluating a simplified browser-based approach for continued Microsoft Graph learning and development.
+
+A read-only Microsoft Graph v1.0 request was successfully executed, returning selected user information from the Developer Sandbox environment.
+
+The activity also included reviewing reporting concepts and establishing a documentation approach that preserves technical learning outcomes without requiring exported datasets or additional storage services.
+
+#### Activities Completed
+
+- Accessed Microsoft Graph Explorer using the Developer Sandbox account
+- Executed a structured user inventory request
+- Retrieved three user records containing selected properties
+- Confirmed successful HTTP 200 OK response
+- Reviewed JSON response structures and OData metadata
+- Examined selected user properties and account status information
+- Reviewed the proposed user inventory report structure
+- Evaluated browser-based Microsoft Graph exploration capabilities
+- Reviewed JSON-to-CSV conversion concepts without generating export files
+- Established a simplified approach for future Microsoft Graph activities
+- Reviewed privacy considerations for public technical documentation
+- Documented learning outcomes in learning-notes.md
+
+#### Notes
+
+The following Microsoft Graph request was successfully tested:
+
+GET /v1.0/users?$select=displayName,userPrincipalName,accountEnabled
+
+Observed Results:
+
+- HTTP Status: 200 OK
+- Records Returned: 3
+- Selected Properties: 3
+- All returned records indicated enabled accounts
+
+The session focused on authenticated, read-only API exploration.
+
+No user accounts, permissions, organizational settings, or Microsoft 365 resources were modified.
+
+No CSV files, exported datasets, local scripts, or automation applications were created during this session.
+
+Public documentation includes reproducible API requests, generalized response observations, and technical learning outcomes.
+
+Actual usernames, email addresses, account identifiers, authentication information, and other tenant-specific data are intentionally excluded to maintain appropriate security and privacy practices.
+
+Future activities will continue through browser-based Microsoft Graph exploration using available Developer Sandbox capabilities.
+
+#### Outcome
+
+✅ Structured Microsoft Graph user inventory request validated
+
+✅ HTTP 200 OK response confirmed
+
+✅ Three user records retrieved
+
+✅ Selected user properties reviewed
+
+✅ JSON response structure examined
+
+✅ Browser-based development approach established
+
+✅ Reporting concepts reviewed
+
+✅ Privacy-conscious documentation methodology reinforced
+
+✅ Learning outcomes documented
+
+✅ Foundation prepared for continued Microsoft Graph exploration
+
+---
